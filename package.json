@@ -45,6 +45,7 @@
   "scripts": {
     "test": "vitest",
     "test-unit": "vitest run",
+    "test-package": "node scripts/test-package.ts",
     "lint": "oxlint --disable-nested-config && oxfmt --check",
     "lint-fix": "oxlint --disable-nested-config --fix && oxfmt",
     "tsc": "tsc --noEmit",

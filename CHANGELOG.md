@@ -1,5 +1,9 @@
 # @ariakit/test
 
+## 0.8.4
+
+- Updated the npm package links to the new [repository](https://github.com/ariakit/test) and [issue tracker](https://github.com/ariakit/test/issues).
+
 ## 0.8.3
 
 ### Text editing in test helpers

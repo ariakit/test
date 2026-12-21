@@ -1,0 +1,20 @@
+name: 🚀 Feature request
+description: Suggest an improvement to @ariakit/test.
+labels: ["feature"]
+body:
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Motivation
+      description: What do you need to test?
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Usage example
+      description: Show how you would write the test.
+  - type: textarea
+    attributes:
+      label: Workaround
+      description: How do you test this behavior today?

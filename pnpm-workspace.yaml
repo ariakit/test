@@ -1,0 +1,8 @@
+allowBuilds:
+  lefthook: true
+
+patchedDependencies:
+  # Delegate changelog formatting to .changeset/changelog.ts.
+  "@changesets/apply-release-plan": patches/@changesets__apply-release-plan.patch
+
+saveExact: true

@@ -1,0 +1,49 @@
+name: docs
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    name: Generate docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      WRITEBACK_ALLOWED: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # Use the PR tip for write-back. For a fork, check the exact SHA.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Generate docs
+        run: pnpm run docs
+
+      - name: Check the generated API reference
+        id: patch
+        run: |
+          if ! git diff --quiet -- readme.md; then
+            if [[ "$WRITEBACK_ALLOWED" != true ]]; then
+              echo "::error::Run pnpm run docs and commit readme.md."
+              exit 1
+            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit or create PR
+        if: steps.patch.outputs.changed == 'true' && env.WRITEBACK_ALLOWED == 'true'
+        uses: ./.github/workflows/commit-or-pr
+        with:
+          event: ${{ github.event_name }}
+          message: Update docs
+          head-branch: ${{ github.head_ref || github.ref_name }}
+          new-branch: chore/update-docs
+          paths: readme.md
+          app-client-id: ${{ vars.ARIAKIT_CI_APP_CLIENT_ID }}
+          app-private-key: ${{ secrets.ARIAKIT_CI_APP_PRIVATE_KEY }}

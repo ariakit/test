@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Lint
+        run: pnpm run lint
+
+  typescript:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Type check
+        run: pnpm run tsc
+
+  build:
+    name: Build package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Check package contents
+        run: npm pack --dry-run
+
+      - name: Publish preview for a changeset
+        if: github.event_name == 'pull_request' && vars.PKG_PR_NEW_ENABLED == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD -- '.changeset/*.md' | grep -qv '^.changeset/README.md$'; then
+            pnpm exec pkg-pr-new publish --pnpm --compact .
+          fi
+
+  test:
+    name: Test ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [Unit, React 18]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Install React 18
+        if: matrix.name == 'React 18'
+        run: |
+          pnpm add --save-dev react@18.3.1 react-dom@18.3.1 \
+            @types/react@18.3.28 @types/react-dom@18.3.7
+
+      - name: Test
+        run: pnpm run test-unit
+
+  docs:
+    name: Docs
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit
+
+  gate:
+    name: Gate
+    if: always()
+    needs: [lint, typescript, build, test, docs]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify CI results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [[ "$result" != success ]]; then
+              echo "::error::Check the CI jobs. Results: $RESULTS"
+              exit 1
+            fi
+          done

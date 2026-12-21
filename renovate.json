@@ -1,0 +1,79 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "3 days",
+  "semanticCommits": "disabled",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**"
+  ],
+  "packageRules": [
+    {
+      "groupName": "changesets",
+      "matchPackageNames": ["/^@changesets\\//"]
+    },
+    {
+      "groupName": "testing-library",
+      "matchPackageNames": ["/^@testing-library/"]
+    },
+    {
+      "groupName": "react",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ]
+    },
+    {
+      "groupName": "oxc",
+      "matchPackageNames": ["/^oxlint/", "/^oxfmt/"]
+    },
+    {
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "/^24\\./"
+    },
+    {
+      "matchPackageNames": ["lefthook"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "matchPackageNames": [
+        "happy-dom",
+        "jsdom",
+        "react",
+        "react-dom",
+        "rolldown",
+        "rolldown-plugin-dts",
+        "pnpm",
+        "@typescript/typescript6",
+        "typescript",
+        "typescript-7",
+        "/^@playwright//",
+        "/^@testing-library//",
+        "/^@types//",
+        "/^@vitest//",
+        "/^oxlint/",
+        "/^oxfmt/",
+        "/^vitest/"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["actions/**"],
+      "pinDigests": false
+    }
+  ]
+}

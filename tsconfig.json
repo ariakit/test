@@ -1,11 +1,28 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.node.json" },
-    // { "path": "./tsconfig.test.json" },
-    { "path": "./tsconfig.react.json" },
-    // { "path": "./tsconfig.solid.json" },
-    { "path": "./tsconfig.react.test.json" }
-    // { "path": "./tsconfig.solid.test.json" }
-  ]
+  "compilerOptions": {
+    "target": "es2018",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "lib": ["DOM", "ESNext"],
+    "outDir": ".typescript",
+    "rootDir": ".",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "stripInternal": true,
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src", "scripts", "*.ts", ".changeset/*.ts"]
 }

@@ -1,0 +1,31 @@
+name: 🐛 Bug report
+description: Report a problem with @ariakit/test.
+labels: ["potential bug"]
+body:
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Current behavior
+      description: Include the observed result and any error messages.
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Steps to reproduce the bug
+      description: Include a small failing test or a link to a reproduction.
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Expected behavior
+      description: For a simulated interaction, include the result in a browser.
+  - type: textarea
+    validations:
+      required: true
+    attributes:
+      label: Environment
+      description: Include the package version, test runner, DOM implementation or browser, and their versions.
+  - type: textarea
+    attributes:
+      label: Workaround

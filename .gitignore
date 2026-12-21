@@ -1,2 +1,11 @@
-# Automatically generated
-/dist
+node_modules
+.pnpm-store
+dist
+coverage
+*.tsbuildinfo
+.typescript
+*.log
+.DS_Store
+.env
+.env.*
+*.pem

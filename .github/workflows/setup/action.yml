@@ -1,0 +1,25 @@
+name: setup
+description: Set up pnpm, Node.js, and dependencies
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+    - name: Set up Node
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: package.json
+
+    - name: Disable Git hooks
+      shell: bash
+      run: echo "LEFTHOOK=0" >> "$GITHUB_ENV"
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        if ! pnpm install --frozen-lockfile --no-runtime; then
+          echo "::warning::pnpm install failed; retrying once"
+          pnpm install --frozen-lockfile --no-runtime
+        fi

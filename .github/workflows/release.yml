@@ -1,0 +1,61 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  version:
+    name: Version or publish
+    # The initial push imports the history of the existing npm package.
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check for a version change
+        id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          previous=$(git show "$BEFORE:package.json" | jq -er .version)
+          current=$(jq -er .version package.json)
+          if [[ "$previous" != "$current" ]]; then
+            echo "publish=pnpm run release" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up environment
+        uses: ./.github/workflows/setup
+
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.ARIAKIT_CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.ARIAKIT_CI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Configure git
+        run: |
+          git config user.name "ariakito[bot]"
+          git config user.email "283989922+ariakito[bot]@users.noreply.github.com"
+
+      - name: Create PR or publish to npm
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          pr-title: Publish
+          commit-message: Publish
+          version-script: pnpm run version
+          publish-script: ${{ steps.version.outputs.publish }}
+          push-with-git-cli: true

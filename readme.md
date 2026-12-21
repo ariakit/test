@@ -2,7 +2,7 @@
 
 **Important:** This package is experimental and does not follow semantic versioning, meaning breaking changes may occur in patch and minor versions.
 
-Utilities for simulating user interactions in Ariakit's unit and end-to-end tests.
+Use `@ariakit/test` to simulate user interactions in DOM and React tests and to query elements in Playwright tests.
 
 ## Contents
 
@@ -599,4 +599,4 @@ await expect(dialog()).toBeVisible();
 
 ## Contributing
 
-Follow the instructions on the [contributing guide](https://github.com/ariakit/ariakit/blob/main/contributing.md).
+See the [contributing guide](./contributing.md) for setup, tests, and releases.

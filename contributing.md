@@ -30,12 +30,14 @@ Update the JSDoc on the exported helper and regenerate the API reference when yo
 pnpm run docs
 pnpm lint-fix
 pnpm tsc
-pnpm test-unit
+pnpm exec lefthook validate
+pnpm run coverage
 pnpm build
-npm pack --dry-run
+pnpm exec playwright install --only-shell chromium
+pnpm run test-package
 ```
 
-The build produces JavaScript and type declarations for `@ariakit/test`, `@ariakit/test/react`, and `@ariakit/test/playwright`. Run `pnpm clean` to remove the build output.
+The build produces JavaScript and type declarations for `@ariakit/test`, `@ariakit/test/react`, and `@ariakit/test/playwright`. The package test installs the tarball in a temporary project, checks its types with both TypeScript versions, imports the public entry points in Node.js, and runs the Playwright helpers in Chromium. Run `pnpm clean` to remove the build output.
 
 ## Release a change
 

@@ -40,7 +40,7 @@
       "allowedVersions": "/^24\\./"
     },
     {
-      "matchPackageNames": ["lefthook"],
+      "matchPackageNames": ["lefthook", "node", "@changesets/*"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
       "automergeType": "pr",
@@ -48,12 +48,14 @@
     },
     {
       "matchPackageNames": [
+        "@ariakit/utils",
         "happy-dom",
         "jsdom",
         "react",
         "react-dom",
         "rolldown",
         "rolldown-plugin-dts",
+        "ts-morph",
         "pnpm",
         "@typescript/typescript6",
         "typescript",

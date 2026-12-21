@@ -29,6 +29,9 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Validate Git hooks
+        run: pnpm exec lefthook validate
+
   typescript:
     name: Type check
     runs-on: ubuntu-latest
@@ -60,8 +63,11 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Check package contents
-        run: npm pack --dry-run
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Check the packed package in TypeScript, Node.js, and Chromium
+        run: pnpm run test-package
 
       - name: Publish preview for a changeset
         if: github.event_name == 'pull_request' && vars.PKG_PR_NEW_ENABLED == 'true'
@@ -94,7 +100,12 @@ jobs:
           pnpm add --save-dev react@18.3.1 react-dom@18.3.1 \
             @types/react@18.3.28 @types/react-dom@18.3.7
 
-      - name: Test
+      - name: Test with coverage
+        if: matrix.name == 'Unit'
+        run: pnpm run coverage
+
+      - name: Test React 18
+        if: matrix.name == 'React 18'
         run: pnpm run test-unit
 
   docs:

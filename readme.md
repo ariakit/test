@@ -82,11 +82,7 @@ await blur();
 ### `click`
 
 ```ts
-function click(
-  element: Element | null,
-  options?: PointerEventInit,
-  tap = false,
-): Promise<void>;
+function click(element: Element | null, options?: PointerEventInit, tap = false): Promise<void>;
 ```
 
 Clicks on an element, simulating the sequence of events a real mouse click produces — hovering the target, then `pointerdown`, `mousedown`, `focus`, `pointerup`, `mouseup`, and `click`.
@@ -248,11 +244,7 @@ await mouseUp(q.button("Resize"));
 ### `press`
 
 ```ts
-function press(
-  key: string,
-  element?: Element | null,
-  options: KeyboardEventInit = {},
-): Promise<void>;
+function press(key: string, element?: Element | null, options: KeyboardEventInit = {}): Promise<void>;
 ```
 
 Presses a key on an element, simulating a real user keyboard interaction. Fires `keydown` and `keyup` and applies the browser's default behavior for that key — moving focus with `Tab`, activating buttons and submitting forms with `Enter`, clicking buttons, checkboxes, and radios with `Space`, moving the caret with the arrow and `Home`/`End` keys, and typing printable characters into text fields.
@@ -374,11 +366,7 @@ await rightClick(q.text("Open menu"));
 ### `select`
 
 ```ts
-function select(
-  text: string,
-  element: Element | null = document.body,
-  options?: PointerEventInit,
-): Promise<void>;
+function select(text: string, element: Element | null = document.body, options?: PointerEventInit): Promise<void>;
 ```
 
 Selects a range of text within an element, simulating a real user dragging across it. Hovers and presses on the element, finds the given `text` in its descendant text nodes, sets the document selection to cover it, then releases.
@@ -442,11 +430,7 @@ await tap(q.button("Submit"));
 ### `type`
 
 ```ts
-function type(
-  text: string,
-  element?: (DirtiableElement & HTMLElement) | null,
-  options: InputEventInit | KeyboardEventInit = {},
-): Promise<void>;
+function type(text: string, element?: (DirtiableElement & HTMLElement) | null, options: InputEventInit | KeyboardEventInit = {}): Promise<void>;
 ```
 
 Types text into an element, simulating a real user pressing each key. Focuses the element, then for each character fires `keydown`, updates the value and caret position of text fields through an `input` event (preceded by `keypress` when inserting a printable character), and fires `keyup`.

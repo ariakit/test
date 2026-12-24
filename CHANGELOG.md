@@ -1,5 +1,9 @@
 # @ariakit/test
 
+## 0.8.5
+
+- Fixed [`hover`](https://github.com/ariakit/test#hover) to report a mouse movement, like a real mouse. Components that wait for the mouse to move, such as tooltips and submenus, can now open without the `movementX` option.
+
 ## 0.8.4
 
 - Updated the npm package links to the new [repository](https://github.com/ariakit/test) and [issue tracker](https://github.com/ariakit/test/issues).

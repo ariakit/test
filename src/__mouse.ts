@@ -79,6 +79,19 @@ export function getPointerOptions(
 }
 
 /**
+ * Fills in the movement of a mouse that really moved. A caller that passes
+ * `movementX` or `movementY` describes the whole movement, so an explicit 0
+ * describes a mouse at rest. Use these options only for `pointermove` and
+ * `mousemove`, because Pointer Lock requires 0 on every other mouse event.
+ * https://www.w3.org/TR/pointerlock-2/#dom-mouseevent-movementx
+ */
+export function getMoveOptions(options: PointerEventInit): PointerEventInit {
+  if (options.movementX != null) return options;
+  if (options.movementY != null) return options;
+  return { ...options, movementX: 1 };
+}
+
+/**
  * Returns the event properties for moving the pointer onto the element, before
  * any button is pressed. One init feeds both the pointer and the mouse events,
  * so `button` reports the mouse-event value rather than the `-1` a real

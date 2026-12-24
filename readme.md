@@ -183,6 +183,8 @@ Moves the pointer over an element, simulating a real user hovering it. Fires the
 
 Hidden elements and elements with `pointer-events: none` are handled the way a browser would. Pass `options` to set event properties such as modifier keys. The pointer events report `pressure: 0`, or `0.5` when you pass `buttons` to describe a move with a button held down, as during a drag.
 
+The move events report `movementX: 1`, like the events of a mouse that really moved. Pass `movementX` or `movementY` to describe another movement, such as `movementX: 0` for a mouse that rests while the page scrolls under it.
+
 Example:
 
 ```ts

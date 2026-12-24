@@ -1,5 +1,5 @@
 import { isVisible, invariant } from "@ariakit/utils";
-import { getPointerOptions } from "./__mouse.ts";
+import { getMoveOptions, getPointerOptions } from "./__mouse.ts";
 import { settle, wrapAsync } from "./__utils.ts";
 import { dispatch } from "./dispatch.ts";
 import { sleep } from "./sleep.ts";
@@ -21,6 +21,10 @@ function isPointerEventsEnabled(element: Element) {
  * a browser would. Pass `options` to set event properties such as modifier
  * keys. The pointer events report `pressure: 0`, or `0.5` when you pass
  * `buttons` to describe a move with a button held down, as during a drag.
+ *
+ * The move events report `movementX: 1`, like the events of a mouse that really
+ * moved. Pass `movementX` or `movementY` to describe another movement, such as
+ * `movementX: 0` for a mouse that rests while the page scrolls under it.
  * @example
  * ```ts
  * await hover(q.button("More options"));
@@ -39,7 +43,8 @@ export function hover(element: Element | null, options?: PointerEventInit) {
     const pointerEventsEnabled = isPointerEventsEnabled(element);
     // A move changes no button, so the caller's `buttons` already describes the
     // pointer, and every event below reports the same one.
-    const moveOptions = getPointerOptions(options);
+    const pointerOptions = getPointerOptions(options);
+    const moveOptions = getMoveOptions(pointerOptions);
 
     if (lastHovered && lastHovered !== element && isVisible(lastHovered)) {
       await dispatch.pointerMove(lastHovered, moveOptions);
@@ -48,7 +53,7 @@ export function hover(element: Element | null, options?: PointerEventInit) {
       if (isPointerEventsEnabled(lastHovered)) {
         const isElementWithinLastHovered = lastHovered.contains(element);
         const relatedTarget = pointerEventsEnabled ? element : null;
-        const leaveOptions = { ...moveOptions, relatedTarget };
+        const leaveOptions = { ...pointerOptions, relatedTarget };
 
         await dispatch.pointerOut(lastHovered, leaveOptions);
 
@@ -70,8 +75,8 @@ export function hover(element: Element | null, options?: PointerEventInit) {
 
     if (pointerEventsEnabled) {
       const enterOptions = lastHovered
-        ? { relatedTarget: lastHovered, ...moveOptions }
-        : moveOptions;
+        ? { relatedTarget: lastHovered, ...pointerOptions }
+        : pointerOptions;
 
       await dispatch.pointerOver(element, enterOptions);
       await dispatch.pointerEnter(element, enterOptions);

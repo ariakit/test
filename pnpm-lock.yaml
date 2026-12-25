@@ -265,8 +265,8 @@ importers:
         specifier: 0.31.3
         version: 0.31.3(@typescript/typescript6@6.0.2)(rolldown@1.5.1)
       ts-morph:
-        specifier: 28.0.0
-        version: 28.0.0
+        specifier: 29.0.0
+        version: 29.0.0
       typescript:
         specifier: npm:@typescript/typescript6@6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -843,8 +843,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@ts-morph/common@0.29.1':
-    resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
+  '@ts-morph/common@0.30.0':
+    resolution: {integrity: sha512-Hs2ZnPep+xX/q0bVp8kM5pqUuZ6SxEXYN4eSet71lQmTS+ydtMt8/klZfsHC16oGCnErzqyAcrVLK42UmoOJHg==}
 
   '@types/aria-query@5.0.4':
     resolution: {integrity: sha512-rfT93uj5s0PRL7EzccGMs3brplhcrghnDoV26NqKhCAS1hVo+WdNsPvE/yb6ilfr5hi2MEk6d5EWJTKdxg8jVw==}
@@ -1756,8 +1756,8 @@ packages:
     resolution: {integrity: sha512-BcDSDW+SIGWVOns1Zm6Yg91q9AEj7eaID0QDY9oIqJD1A8dscNwMcl9Sms2DeuWCNov1X0/oXanHGYQBSLwZsg==}
     engines: {node: ^22.14.0 || >=24.0.0}
 
-  ts-morph@28.0.0:
-    resolution: {integrity: sha512-Wp3tnZ2bzwxyTZMtgWVzXDfm7lB1Drz+y9DmmYH/L702PQhPyVrp3pkou3yIz4qjS14GY9kcpmLiOOMvl8oG1g==}
+  ts-morph@29.0.0:
+    resolution: {integrity: sha512-F+19SJbcL8Sr1pNzkiMbaiVX/nWk6vFwBrfuTliZnXLVM8zbXcPvCWpg4wLXo6phQEoCnTdt5MXaqMo+xeeJ8A==}
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -2327,7 +2327,7 @@ snapshots:
       '@types/react': 19.3.4
       '@types/react-dom': 19.3.0(@types/react@19.3.4)
 
-  '@ts-morph/common@0.29.1':
+  '@ts-morph/common@0.30.0':
     dependencies:
       minimatch: 11.0.19
       path-browserify: 1.0.1
@@ -2981,9 +2981,9 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  ts-morph@28.0.0:
+  ts-morph@29.0.0:
     dependencies:
-      '@ts-morph/common': 0.29.1
+      '@ts-morph/common': 0.30.0
       code-block-writer: 13.0.3
 
   typescript@6.0.3: {}

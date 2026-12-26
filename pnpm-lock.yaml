@@ -190,7 +190,7 @@ importers:
     dependencies:
       '@ariakit/utils':
         specifier: ^0.2.3
-        version: 0.2.3
+        version: 0.2.4
       '@testing-library/dom':
         specifier: ^8.0.0 || ^9.0.0 || ^10.0.0
         version: 10.4.2
@@ -285,8 +285,8 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@ariakit/utils@0.2.3':
-    resolution: {integrity: sha512-kdXn5ZtDngEIJAJ878WMeNYc+FZ3+XVc4FckuJlRpAXAVWX5ymDzSQ/UqAr4Y1YWPc9MbT90F8o+WVhiOyVN9Q==}
+  '@ariakit/utils@0.2.4':
+    resolution: {integrity: sha512-mIeeLgWjkV7Qyq5hvrB075Bd8kA6/tJjG/YYrANfAATePSGv6CGTRw4jgNja2mDByRjbymB+xbcrbaSNAfWRuQ==}
 
   '@babel/code-frame@7.29.20':
     resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
@@ -1929,7 +1929,7 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@ariakit/utils@0.2.3': {}
+  '@ariakit/utils@0.2.4': {}
 
   '@babel/code-frame@7.29.20':
     dependencies:
